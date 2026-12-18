@@ -27,6 +27,9 @@ string getTaskType(int type)
     else
         return "Final";
 }
+
+//from 2026271:
+
 // Calculate priority score
 double calculatePriority(Task t)
 {

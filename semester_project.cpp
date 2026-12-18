@@ -53,3 +53,39 @@ void addTask(Task tasks[], int &total)
 
     cout << "Task added successfully in the list!"<<endl;
 }
+void searchTask(Task tasks[], int total)
+{
+    if (total == 0)
+    {
+        cout << "\nNo tasks available.\n";
+        return;
+    }
+
+    string searchCourse;
+    bool found = false;
+
+    cout << "\nEnter Course name: ";
+    getline(cin, searchCourse);
+
+    for (int i = 0; i < total; i++)
+    {
+        if (tasks[i].Course == searchCourse)
+        {
+            cout << "\nTask Name: " << tasks[i].taskName;
+            cout << "\nTask Type: " << getTaskType(tasks[i].taskType);
+            cout << "\nCredit Hours: " << tasks[i].Credit_Hours;
+            cout << "\nDays Left: " << tasks[i].daysLeft;
+            cout << "\nStatus: ";
+
+            if (tasks[i].completed)
+                cout << "Completed"<<endl;
+            else
+                cout << "Pending"<<endl;
+
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "No tasks found for this Course."<<endl;
+}

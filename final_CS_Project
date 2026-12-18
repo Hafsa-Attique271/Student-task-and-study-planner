@@ -359,4 +359,85 @@ void completeTask(Task tasks[],int total)
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
+// Main function
+int main()
+{
+    Task tasks[MAX];
+
+    int total = 0;
+    int choice;
+
+    do
+    {
+        cout << "========================================"<<endl;
+        cout << "        STUDY MANAGEMENT SYSTEM"<<endl;
+        cout << "========================================"<<endl;
+
+        cout << "1. Add a New Task"<<endl;
+        cout << "2. View All Tasks"<<endl;
+        cout << "3. View Tasks According to Priority"<<endl;
+        cout << "4. Search Tasks by Subject"<<endl;
+        cout << "5. Mark Task as Completed"<<endl;
+        cout << "6. Delete a Task"<<endl;
+        cout << "7. View Study Summary"<<endl;
+        cout << "8. Exit"<<endl;
+
+        cout << "Enter your choice: "<<endl;
+
+        if (!(cin >> choice))
+        {
+            cout << "\nInvalid input! Enter a number."<<endl;
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+            continue;
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        switch (choice)
+        {
+            case 1:
+                addTask(tasks, total);
+                break;
+
+            case 2:
+                viewTasks(tasks, total);
+                break;
+
+            case 3:
+                viewPriority(tasks, total);
+                break;
+
+            case 4:
+                searchTask(tasks, total);
+                break;
+
+            case 5:
+                completeTask(tasks, total);
+                break;
+
+            case 6:
+                deleteTask(tasks, total);
+                break;
+
+            case 7:
+                studySummary(tasks, total);
+                break;
+
+            case 8:
+                cout << "Thank you for using Study Management System!"<<endl;
+                cout << "Stay organized and keep studying!"<<endl;
+                break;
+
+            default:
+                cout << "Invalid choice! Select from 1 to 8."<<endl;
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}
+
 

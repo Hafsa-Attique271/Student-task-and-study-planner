@@ -89,3 +89,23 @@ void searchTask(Task tasks[], int total)
     if (!found)
         cout << "No tasks found for this Course."<<endl;
 }
+void studySummary(Task tasks[], int total)
+{
+    int completed = 0;
+    int pending = 0;
+
+    for (int i = 0; i < total; i++)
+    {
+        if (tasks[i].completed)
+            completed++;
+        else
+            pending++;
+    }
+
+    cout << "----------STUDY SUMMARY----------"<<endl;
+
+    cout << "No of Tasks: " << total << endl;
+    cout << "Completed Tasks: " << completed << endl;
+    cout << "Remaining Tasks: " << pending << endl;
+
+}

@@ -83,4 +83,40 @@ void addTask(Task tasks[], int &total)
 
     cout << "\nTask added successfully!\n";
 }
+void searchTask(Task tasks[], int total)
+{
+    if (total == 0)
+    {
+        cout << "\nNo tasks available.\n";
+        return;
+    }
+
+    string searchSubject;
+    bool found = false;
+
+    cout << "\nEnter subject name: ";
+    getline(cin, searchSubject);
+
+    for (int i = 0; i < total; i++)
+    {
+        if (tasks[i].subject == searchSubject)
+        {
+            cout << "\nTask Name: " << tasks[i].taskName;
+            cout << "\nTask Type: " << getTaskType(tasks[i].taskType);
+            cout << "\nCredit Hours: " << tasks[i].Credit_Hours;
+            cout << "\nDays Left: " << tasks[i].daysLeft;
+            cout << "\nStatus: ";
+
+            if (tasks[i].completed)
+                cout << "Completed\n";
+            else
+                cout << "Pending\n";
+
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "\nNo tasks found for this subject.\n";
+}
 

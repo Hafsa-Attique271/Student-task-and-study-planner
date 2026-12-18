@@ -143,11 +143,11 @@ void viewTasks(Task tasks[], int total)
 {
     if (total == 0)
     {
-        cout << "\nNo tasks available.\n";
+        cout << "No tasks available."<<endl;
         return;
     }
 
-    cout << "\n================ ALL TASKS ================\n";
+    cout << "================ ALL TASKS ================"<<endl;
 
     cout << left
          << setw(5) << "No."

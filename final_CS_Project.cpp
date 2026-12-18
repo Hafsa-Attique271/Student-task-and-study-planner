@@ -36,6 +36,103 @@ double calculatePriority(Task t)
     return (t.Credit_Hours * 10.0) +
            (100.0 / (t.daysLeft + 1));
 }
+void addTask(Task tasks[], int &total)
+{
+    if (total >= MAX)
+    {
+        cout << "\nTask limit reached!\n";
+        return;
+    }
+
+    cout << "\nEnter task name: ";
+    getline(cin, tasks[total].taskName);
+
+    cout << "Enter subject name: ";
+    getline(cin, tasks[total].subject);
+
+    cout << "\nSelect task type:\n";
+    cout << "1. Assignment\n";
+    cout << "2. Quiz\n";
+    cout << "3. Midterm\n";
+    cout << "4. Final\n";
+
+    cout << "Enter your choice: ";
+    cin >> tasks[total].taskType;
+
+    while (tasks[total].taskType < 1 ||
+           tasks[total].taskType > 4)
+    {
+        cout << "Enter a number between 1 and 4: ";
+        cin >> tasks[total].taskType;
+    }
+
+    cout << "Enter credit hours (1-6): ";
+    cin >> tasks[total].Credit_Hours;
+
+    while (tasks[total].Credit_Hours < 1 ||
+           tasks[total].Credit_Hours > 6)
+    {
+        cout << "Enter credit hours between 1 and 6: ";
+        cin >> tasks[total].Credit_Hours;
+    }
+
+    cout << "Enter days remaining until deadline: ";
+    cin >> tasks[total].daysLeft;
+
+    while (tasks[total].daysLeft < 0)
+    {
+        cout << "Enter a valid number of days: ";
+        cin >> tasks[total].daysLeft;
+    }
+
+    tasks[total].completed = false;
+    total++;
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "\nTask added successfully!\n";
+}
+// View all tasks
+void viewTasks(Task tasks[], int total)
+{
+    if (total == 0)
+    {
+        cout << "No tasks available."<<endl;
+        return;
+    }
+
+    cout << "================ ALL TASKS ================"<<endl;
+
+    cout << left
+         << setw(5) << "No."
+         << setw(22) << "Task Name"
+         << setw(17) << "Subject"
+         << setw(14) << "Task Type"
+         << setw(10) << "Credits"
+         << setw(10) << "Days"
+         << "Status\n";
+
+    cout << string(90, '-') << endl;
+
+    for (int i = 0; i < total; i++)
+    {
+        cout << left
+             << setw(5) << i + 1
+             << setw(22) << tasks[i].taskName
+             << setw(17) << tasks[i].subject
+             << setw(14) << getTaskType(tasks[i].taskType)
+             << setw(10) << tasks[i].Credit_Hours
+             << setw(10) << tasks[i].daysLeft;
+
+        if (tasks[i].completed)
+            cout << "Completed";
+        else
+            cout << "Pending";
+
+        cout << endl;
+    }
+}
+
 
 //date: 18-dec-2026
 
@@ -128,6 +225,78 @@ void viewPriority(Task tasks[], int total)
              << endl;
     }
 }
+void searchTask(Task tasks[], int total)
+{
+    if (total == 0)
+    {
+        cout << "\nNo tasks available.\n";
+        return;
+    }
+
+    string searchSubject;
+    bool found = false;
+
+    cout << "\nEnter subject name: ";
+    getline(cin, searchSubject);
+
+    for (int i = 0; i < total; i++)
+    {
+        if (tasks[i].subject == searchSubject)
+        {
+            cout << "\nTask Name: " << tasks[i].taskName;
+            cout << "\nTask Type: " << getTaskType(tasks[i].taskType);
+            cout << "\nCredit Hours: " << tasks[i].Credit_Hours;
+            cout << "\nDays Left: " << tasks[i].daysLeft;
+            cout << "\nStatus: ";
+
+            if (tasks[i].completed)
+                cout << "Completed\n";
+            else
+                cout << "Pending\n";
+
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "\nNo tasks found for this subject.\n";
+}
+// Marking a task as completed
+void completeTask(Task tasks[],int total)
+{
+    if (total==0)
+    {
+        cout <<"No tasks available."<<endl;
+        return;
+    }
+
+    viewTasks(tasks, total);
+
+    int num;
+
+    cout << "Enter task number to complete: "<<endl;
+    cin >> num;
+
+    if (num >= 1 && num <= total)
+    {
+        if (tasks[num - 1].completed==false)
+        {
+            tasks[num - 1].completed=true;
+            cout << "Task marked as completed!"<<endl;
+        }
+        else
+        {
+            cout << "This task is already completed."<<endl;
+        }
+    }
+    else
+    {
+        cout << "Invalid task number."<<endl;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
 
 //date: 19-dec-2026
 
@@ -171,98 +340,8 @@ void deleteTask(Task tasks[], int &total)
     // clear leftover newline from input buffer 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
-void addTask(Task tasks[], int &total)
-{
-    if (total >= MAX)
-    {
-        cout << "\nTask limit reached!\n";
-        return;
-    }
 
-    cout << "\nEnter task name: ";
-    getline(cin, tasks[total].taskName);
 
-    cout << "Enter subject name: ";
-    getline(cin, tasks[total].subject);
-
-    cout << "\nSelect task type:\n";
-    cout << "1. Assignment\n";
-    cout << "2. Quiz\n";
-    cout << "3. Midterm\n";
-    cout << "4. Final\n";
-
-    cout << "Enter your choice: ";
-    cin >> tasks[total].taskType;
-
-    while (tasks[total].taskType < 1 ||
-           tasks[total].taskType > 4)
-    {
-        cout << "Enter a number between 1 and 4: ";
-        cin >> tasks[total].taskType;
-    }
-
-    cout << "Enter credit hours (1-6): ";
-    cin >> tasks[total].Credit_Hours;
-
-    while (tasks[total].Credit_Hours < 1 ||
-           tasks[total].Credit_Hours > 6)
-    {
-        cout << "Enter credit hours between 1 and 6: ";
-        cin >> tasks[total].Credit_Hours;
-    }
-
-    cout << "Enter days remaining until deadline: ";
-    cin >> tasks[total].daysLeft;
-
-    while (tasks[total].daysLeft < 0)
-    {
-        cout << "Enter a valid number of days: ";
-        cin >> tasks[total].daysLeft;
-    }
-
-    tasks[total].completed = false;
-    total++;
-
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-    cout << "\nTask added successfully!\n";
-}
-void searchTask(Task tasks[], int total)
-{
-    if (total == 0)
-    {
-        cout << "\nNo tasks available.\n";
-        return;
-    }
-
-    string searchSubject;
-    bool found = false;
-
-    cout << "\nEnter subject name: ";
-    getline(cin, searchSubject);
-
-    for (int i = 0; i < total; i++)
-    {
-        if (tasks[i].subject == searchSubject)
-        {
-            cout << "\nTask Name: " << tasks[i].taskName;
-            cout << "\nTask Type: " << getTaskType(tasks[i].taskType);
-            cout << "\nCredit Hours: " << tasks[i].Credit_Hours;
-            cout << "\nDays Left: " << tasks[i].daysLeft;
-            cout << "\nStatus: ";
-
-            if (tasks[i].completed)
-                cout << "Completed\n";
-            else
-                cout << "Pending\n";
-
-            found = true;
-        }
-    }
-
-    if (!found)
-        cout << "\nNo tasks found for this subject.\n";
-}
 void studySummary(Task tasks[], int total)
 {
     int completed = 0;
@@ -282,82 +361,7 @@ void studySummary(Task tasks[], int total)
     cout << "Completed Tasks: " << completed << endl;
     cout << "Pending Tasks: " << pending << endl;
 }
-// View all tasks
-void viewTasks(Task tasks[], int total)
-{
-    if (total == 0)
-    {
-        cout << "No tasks available."<<endl;
-        return;
-    }
 
-    cout << "================ ALL TASKS ================"<<endl;
-
-    cout << left
-         << setw(5) << "No."
-         << setw(22) << "Task Name"
-         << setw(17) << "Subject"
-         << setw(14) << "Task Type"
-         << setw(10) << "Credits"
-         << setw(10) << "Days"
-         << "Status\n";
-
-    cout << string(90, '-') << endl;
-
-    for (int i = 0; i < total; i++)
-    {
-        cout << left
-             << setw(5) << i + 1
-             << setw(22) << tasks[i].taskName
-             << setw(17) << tasks[i].subject
-             << setw(14) << getTaskType(tasks[i].taskType)
-             << setw(10) << tasks[i].Credit_Hours
-             << setw(10) << tasks[i].daysLeft;
-
-        if (tasks[i].completed)
-            cout << "Completed";
-        else
-            cout << "Pending";
-
-        cout << endl;
-    }
-}
-
-// Marking a task as completed
-void completeTask(Task tasks[],int total)
-{
-    if (total==0)
-    {
-        cout <<"No tasks available."<<endl;
-        return;
-    }
-
-    viewTasks(tasks, total);
-
-    int num;
-
-    cout << "Enter task number to complete: "<<endl;
-    cin >> num;
-
-    if (num >= 1 && num <= total)
-    {
-        if (tasks[num - 1].completed==false)
-        {
-            tasks[num - 1].completed=true;
-            cout << "Task marked as completed!"<<endl;
-        }
-        else
-        {
-            cout << "This task is already completed."<<endl;
-        }
-    }
-    else
-    {
-        cout << "Invalid task number."<<endl;
-    }
-
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-}
 
 // Main function
 int main()

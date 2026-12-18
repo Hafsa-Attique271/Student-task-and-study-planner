@@ -43,7 +43,7 @@ double calculatePriority(Task t)
 
 void viewPriority(Task tasks[], int total)
 {
-    Task pending[MAX] // arrays to store only incompeleted tasks
+    Task pending[MAX]; // arrays to store only incompeleted tasks
     int count = 0; // counter for pending tasks
 
     // loop through all tasks and copy only the ones that are not completed yet 

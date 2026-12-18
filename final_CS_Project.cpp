@@ -1,3 +1,5 @@
+//COMMIT BY 2026228
+
 #include <iostream>
 #include <string>
 #include <iomanip>
@@ -92,17 +94,19 @@ void addTask(Task tasks[], int &total)
 
     cout << "\nTask added successfully!\n";
 }
+//COMMIT BY 2026228
 // View all tasks
 void viewTasks(Task tasks[], int total)
 {
-    if (total == 0)
+    if (total == 0) // IF NO TASKS ARE STORED, SHOW THE MESSAGE AND EXIT THE FUNCTION
     {
         cout << "No tasks available."<<endl;
         return;
     }
 
     cout << "================ ALL TASKS ================"<<endl;
-
+    // PRINT TABLE HEADINGS
+    // LEFT ALIGNS THE TEXT, AND SETW() GIVES EACH COLUMN A FIXED WIDTH
     cout << left
          << setw(5) << "No."
          << setw(22) << "Task Name"
@@ -112,10 +116,13 @@ void viewTasks(Task tasks[], int total)
          << setw(10) << "Days"
          << "Status\n";
 
-    cout << string(90, '-') << endl;
+    cout << string(90, '-') << endl; // PRINT A LINE OF 90 DASHES TO SEPARATE THE HEADINGS FROM THE DATA
 
-    for (int i = 0; i < total; i++)
+    for (int i = 0; i < total; i++) // LOOP THROUGH ALL STORED TASKS, ONE BY ONE
     {
+        /* PRINT ONE ROW: SERIAL NUMBER, NAME, SUBJECT, TYPE, CREDIT HOURS AND DAYS LEFT
+         i + 1 IS USED SO THE NUMBERING STARTS FROM 1 INSTEAD OF 0
+        getTaskType() CONVERTS THE STORED TYPE INTO READABLE TEXT*/
         cout << left
              << setw(5) << i + 1
              << setw(22) << tasks[i].taskName
@@ -125,9 +132,9 @@ void viewTasks(Task tasks[], int total)
              << setw(10) << tasks[i].daysLeft;
 
         if (tasks[i].completed)
-            cout << "Completed";
+            cout << "Completed"; // TASK IS DONE
         else
-            cout << "Pending";
+            cout << "Pending"; // TASK IS NOT DONE YET
 
         cout << endl;
     }
@@ -261,40 +268,44 @@ void searchTask(Task tasks[], int total)
     if (!found)
         cout << "\nNo tasks found for this subject.\n";
 }
+
+//COMMIT BY 2026228
 // Marking a task as completed
 void completeTask(Task tasks[],int total)
 {
-    if (total==0)
+    if (total==0) //IF NO TASKS ARE STORED, SHOW A MESSAGE AND EXIT THE FUNCTION
     {
         cout <<"No tasks available."<<endl;
         return;
     }
 
-    viewTasks(tasks, total);
+    viewTasks(tasks, total); //SHOW ALL TASKS FIRST SO THE USER CAN SEE THE TASK NUMBERS
 
-    int num;
+    int num; //STORES THE TASK NUMBER ENTERED BY THE USER
 
     cout << "Enter task number to complete: "<<endl;
     cin >> num;
 
-    if (num >= 1 && num <= total)
+    if (num >= 1 && num <= total) //CHECK THAT THE NUMBER IS WITHIN THE VALID RANGE (1 TO TOTAL)
     {
+        /*num - 1 IS USED BECAUSE ARRAY INDEXES START FROM 0, BUT THE USER SEES NUMBERS FROM 1
+        CHECK IF THE TASK IS NOT ALREADY COMPLETED*/
         if (tasks[num - 1].completed==false)
         {
-            tasks[num - 1].completed=true;
+            tasks[num - 1].completed=true; //CHANGE THE STATUS TO COMPLETED
             cout << "Task marked as completed!"<<endl;
         }
         else
         {
-            cout << "This task is already completed."<<endl;
+            cout << "This task is already completed."<<endl; //TASK WAS ALREADY MARKED COMPLETED EARLIER
         }
     }
     else
     {
-        cout << "Invalid task number."<<endl;
+        cout << "Invalid task number."<<endl; //NUMBER IS LESS THAN 1 OR GREATER THAN TOTAL
     }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore(numeric_limits<streamsize>::max(), '\n'); //REMOVE THE LEFTOVER ENTER KEY FROM THE INPUT BUFFER AFTER READING THE NUMBER
 }
 
 
@@ -362,21 +373,22 @@ void studySummary(Task tasks[], int total)
     cout << "Pending Tasks: " << pending << endl;
 }
 
-
+//COMMIT BY 2026228
 // Main function
 int main()
 {
     Task tasks[MAX];
 
-    int total = 0;
-    int choice;
+    int total = 0; //TOTAL TASKS STORED
+    int choice; //STORES USERS CHOICE
 
+    //FOR SHOWING MENU ATLEAST ONCE 
     do
     {
         cout << "========================================"<<endl;
         cout << "        STUDY MANAGEMENT SYSTEM"<<endl;
         cout << "========================================"<<endl;
-
+        
         cout << "1. Add a New Task"<<endl;
         cout << "2. View All Tasks"<<endl;
         cout << "3. View Tasks According to Priority"<<endl;
@@ -386,60 +398,62 @@ int main()
         cout << "7. View Study Summary"<<endl;
         cout << "8. Exit"<<endl;
 
-        cout << "Enter your choice: "<<endl;
-
+        cout << "Enter your choice: "<<endl; 
+        
+        //IF USER TYPES A NON-NUMBER
         if (!(cin >> choice))
         {
-            cout << "\nInvalid input! Enter a number."<<endl;
+            cout << "Invalid input! Enter a number."<<endl; //INVALID FOR ANY NON NUMBER ENTERED
 
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.clear(); // RESET CIN ERROR STATE FOR IT TO BE USED AGAIN
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // DISCARD THE INPUT LEFT IN BUFFER
 
-            continue;
+            continue; //SKIP REST OF LOOP AND SHOW MENU AGAIN
         }
-
+        //SKIP THE LEFTOVER ENTER KEY AND GET THE REAL INPUT
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
+        //CALL FUNCTOION ACCORDING TO THE CHOICE OF USER
         switch (choice)
         {
             case 1:
-                addTask(tasks, total);
+                addTask(tasks, total); //ADD A TASK
                 break;
 
             case 2:
-                viewTasks(tasks, total);
+                viewTasks(tasks, total); //VIEW ALL TASKS ENTERED
                 break;
 
             case 3:
-                viewPriority(tasks, total);
+                viewPriority(tasks, total); //VIEW ALL TASKS ACCORDING TO PRIORITY
                 break;
 
             case 4:
-                searchTask(tasks, total);
+                searchTask(tasks, total); //FIND TASK BY SUBJECT NAME
                 break;
 
             case 5:
-                completeTask(tasks, total);
+                completeTask(tasks, total); //MARK COMPLETED TASK
                 break;
 
             case 6:
-                deleteTask(tasks, total);
+                deleteTask(tasks, total); //DELETE A TASK
                 break;
 
             case 7:
-                studySummary(tasks, total);
+                studySummary(tasks, total); //SHOW ALL PROGRESS
                 break;
 
             case 8:
                 cout << "Thank you for using Study Management System!"<<endl;
-                cout << "Stay organized and keep studying!"<<endl;
+                cout << "Stay organized and keep studying!"<<endl; //EXIT MESSAGE
                 break;
 
             default:
-                cout << "Invalid choice! Select from 1 to 8."<<endl;
+                cout << "Invalid choice! Select from 1 to 8."<<endl; //IF THE INPUT IS NOT FROM SPECIFIED NUMBERS
         }
 
-    } while (choice != 8);
+    } while (choice != 8); //REPEAT MENU UNTIL USER ENTERS 8
 
     return 0;
 }

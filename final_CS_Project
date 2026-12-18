@@ -323,4 +323,40 @@ void viewTasks(Task tasks[], int total)
     }
 }
 
+// Marking a task as completed
+void completeTask(Task tasks[],int total)
+{
+    if (total==0)
+    {
+        cout <<"No tasks available."<<endl;
+        return;
+    }
+
+    viewTasks(tasks, total);
+
+    int num;
+
+    cout << "Enter task number to complete: "<<endl;
+    cin >> num;
+
+    if (num >= 1 && num <= total)
+    {
+        if (tasks[num - 1].completed==false)
+        {
+            tasks[num - 1].completed=true;
+            cout << "Task marked as completed!"<<endl;
+        }
+        else
+        {
+            cout << "This task is already completed."<<endl;
+        }
+    }
+    else
+    {
+        cout << "Invalid task number."<<endl;
+    }
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
 

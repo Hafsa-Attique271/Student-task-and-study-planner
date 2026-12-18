@@ -27,3 +27,60 @@ string getTaskType(int type)
     else
         return "Final";
 }
+void addTask(Task tasks[], int &total)
+{
+    if (total >= MAX)
+    {
+        cout << "\nTask limit reached!\n";
+        return;
+    }
+
+    cout << "\nEnter task name: ";
+    getline(cin, tasks[total].taskName);
+
+    cout << "Enter subject name: ";
+    getline(cin, tasks[total].subject);
+
+    cout << "\nSelect task type:\n";
+    cout << "1. Assignment\n";
+    cout << "2. Quiz\n";
+    cout << "3. Midterm\n";
+    cout << "4. Final\n";
+
+    cout << "Enter your choice: ";
+    cin >> tasks[total].taskType;
+
+    while (tasks[total].taskType < 1 ||
+           tasks[total].taskType > 4)
+    {
+        cout << "Enter a number between 1 and 4: ";
+        cin >> tasks[total].taskType;
+    }
+
+    cout << "Enter credit hours (1-6): ";
+    cin >> tasks[total].Credit_Hours;
+
+    while (tasks[total].Credit_Hours < 1 ||
+           tasks[total].Credit_Hours > 6)
+    {
+        cout << "Enter credit hours between 1 and 6: ";
+        cin >> tasks[total].Credit_Hours;
+    }
+
+    cout << "Enter days remaining until deadline: ";
+    cin >> tasks[total].daysLeft;
+
+    while (tasks[total].daysLeft < 0)
+    {
+        cout << "Enter a valid number of days: ";
+        cin >> tasks[total].daysLeft;
+    }
+
+    tasks[total].completed = false;
+    total++;
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "\nTask added successfully!\n";
+}
+

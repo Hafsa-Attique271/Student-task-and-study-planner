@@ -138,3 +138,43 @@ void studySummary(Task tasks[], int total)
     cout << "Completed Tasks: " << completed << endl;
     cout << "Pending Tasks: " << pending << endl;
 }
+// View all tasks
+void viewTasks(Task tasks[], int total)
+{
+    if (total == 0)
+    {
+        cout << "\nNo tasks available.\n";
+        return;
+    }
+
+    cout << "\n================ ALL TASKS ================\n";
+
+    cout << left
+         << setw(5) << "No."
+         << setw(22) << "Task Name"
+         << setw(17) << "Subject"
+         << setw(14) << "Task Type"
+         << setw(10) << "Credits"
+         << setw(10) << "Days"
+         << "Status\n";
+
+    cout << string(90, '-') << endl;
+
+    for (int i = 0; i < total; i++)
+    {
+        cout << left
+             << setw(5) << i + 1
+             << setw(22) << tasks[i].taskName
+             << setw(17) << tasks[i].subject
+             << setw(14) << getTaskType(tasks[i].taskType)
+             << setw(10) << tasks[i].Credit_Hours
+             << setw(10) << tasks[i].daysLeft;
+
+        if (tasks[i].completed)
+            cout << "Completed";
+        else
+            cout << "Pending";
+
+        cout << endl;
+    }
+}

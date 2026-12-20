@@ -10,7 +10,7 @@ const int MAX = 100;
 
 struct Task
 {
-    string taskName;
+    string taskName; //initiallizing variables by names
     string subject;
     int Credit_Hours;
     int daysLeft;
@@ -20,7 +20,7 @@ struct Task
 
 string getTaskType(int type)
 {
-    if (type == 1)
+    if (type == 1) //declaring and intiallizing the types of tasks
         return "Assignment";
     else if (type == 2)
         return "Quiz";
@@ -234,7 +234,7 @@ void viewPriority(Task tasks[], int total)
 }
 void searchTask(Task tasks[], int total)
 {
-    if (total == 0)
+    if (total == 0) //no task is listed
     {
         cout << "\nNo tasks available.\n";
         return;
@@ -244,7 +244,7 @@ void searchTask(Task tasks[], int total)
     bool found = false;
 
     cout << "\nEnter subject name: ";
-    getline(cin, searchSubject);
+    getline(cin, searchSubject); //user input the subject name to search
 
     for (int i = 0; i < total; i++)
     {
@@ -265,7 +265,7 @@ void searchTask(Task tasks[], int total)
         }
     }
 
-    if (!found)
+    if (!found) //searching tasks
         cout << "\nNo tasks found for this subject.\n";
 }
 

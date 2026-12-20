@@ -11,7 +11,7 @@ const int MAX = 100;
 
 struct Task
 {
-    string taskName;
+    string taskName; //initiallizing variables by names
     string subject;
     int Credit_Hours;
     int daysLeft;
@@ -21,7 +21,7 @@ struct Task
 
 string getTaskType(int type)
 {
-    if (type == 1)
+    if (type == 1) //declaring and intiallizing the types of tasks
         return "Assignment";
     else if (type == 2)
         return "Quiz";
@@ -41,7 +41,7 @@ double calculatePriority(Task t)
 }
 void addTask(Task tasks[], int &total)
 {
-    if (total >= MAX)
+    if (total >= MAX) //LIMIT OF ADDING TASKS EXSIST
     {
         cout << "\nTask limit reached!\n";
         return;
@@ -53,13 +53,13 @@ void addTask(Task tasks[], int &total)
     cout << "Enter subject name: ";
     getline(cin, tasks[total].subject);
 
-    cout << "\nSelect task type:\n";
+    cout << "\nSelect task type:\n"; //IT WILL SOW USER THE TYPE OF TASKS AVAILABLE
     cout << "1. Assignment\n";
     cout << "2. Quiz\n";
     cout << "3. Midterm\n";
     cout << "4. Final\n";
 
-    cout << "Enter your choice: ";
+    cout << "Enter your choice: "; //asking user the task type
     cin >> tasks[total].taskType;
 
     while (tasks[total].taskType < 1 ||
@@ -76,11 +76,11 @@ void addTask(Task tasks[], int &total)
            tasks[total].Credit_Hours > 6)
     {
         cout << "Enter credit hours between 1 and 6: ";
-        cin >> tasks[total].Credit_Hours;
+        cin >> tasks[total].Credit_Hours; //ASKING ABOUT CREDIT HOURS
     }
 
     cout << "Enter days remaining until deadline: ";
-    cin >> tasks[total].daysLeft;
+    cin >> tasks[total].daysLeft; //ASKING ABOUT DAYS TO DEADLINE
 
     while (tasks[total].daysLeft < 0)
     {
@@ -235,7 +235,7 @@ void viewPriority(Task tasks[], int total)
 }
 void searchTask(Task tasks[], int total)
 {
-    if (total == 0)
+    if (total == 0) //no task is listed
     {
         cout << "\nNo tasks available.\n";
         return;
@@ -245,7 +245,7 @@ void searchTask(Task tasks[], int total)
     bool found = false;
 
     cout << "\nEnter subject name: ";
-    getline(cin, searchSubject);
+    getline(cin, searchSubject); //user input the subject name to search
 
     for (int i = 0; i < total; i++)
     {
@@ -266,7 +266,7 @@ void searchTask(Task tasks[], int total)
         }
     }
 
-    if (!found)
+    if (!found) //searching tasks
         cout << "\nNo tasks found for this subject.\n";
 }
 
@@ -362,16 +362,16 @@ void studySummary(Task tasks[], int total)
     for (int i = 0; i < total; i++)
     {
         if (tasks[i].completed)
-            completed++;
+            completed++; //increment to the number of tasks completed
         else
-            pending++;
+            pending++; //else it will increment to the pending tasks list
     }
 
     cout << "\n============= STUDY SUMMARY =============\n";
 
-    cout << "Total Tasks: " << total << endl;
-    cout << "Completed Tasks: " << completed << endl;
-    cout << "Pending Tasks: " << pending << endl;
+    cout << "Total Tasks: " << total << endl; //SHOWS THE TOTAL TASK SCEDULED
+    cout << "Completed Tasks: " << completed << endl; //SHOWS THE NUMBER OF TASKS COMPLETED
+    cout << "Pending Tasks: " << pending << endl; //SHOWS THE NUMBER OF TASK COMPLETED
 }
 //Commit by 2026228
 // Save all tasks to a text file
@@ -437,7 +437,7 @@ int main()
     do
     {
         cout << "========================================"<<endl;
-        cout << "        STUDY MANAGEMENT SYSTEM"<<endl;
+        cout << "Student Task And Study Planner"<<endl;
         cout << "========================================"<<endl;
         
         cout << "1. Add a New Task"<<endl;

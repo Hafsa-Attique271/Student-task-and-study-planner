@@ -368,9 +368,9 @@ void studySummary(Task tasks[], int total)
 
     cout << "\n============= STUDY SUMMARY =============\n";
 
-    cout << "Total Tasks: " << total << endl;
-    cout << "Completed Tasks: " << completed << endl;
-    cout << "Pending Tasks: " << pending << endl;
+    cout << "Total Tasks: " << total << endl; //SHOWS THE TOTAL TASK SCEDULED
+    cout << "Completed Tasks: " << completed << endl; //SHOWS THE NUMBER OF TASKS COMPLETED
+    cout << "Pending Tasks: " << pending << endl; //SHOWS THE NUMBER OF TASK COMPLETED
 }
 
 //COMMIT BY 2026228

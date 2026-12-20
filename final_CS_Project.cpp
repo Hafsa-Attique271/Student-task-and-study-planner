@@ -386,7 +386,7 @@ int main()
     do
     {
         cout << "========================================"<<endl;
-        cout << "        STUDY MANAGEMENT SYSTEM"<<endl;
+        cout << "Student Task And Study Planner"<<endl;
         cout << "========================================"<<endl;
         
         cout << "1. Add a New Task"<<endl;

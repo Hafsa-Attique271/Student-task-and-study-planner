@@ -1,6 +1,7 @@
 //COMMIT BY 2026228
 
 #include <iostream>
+#include <fstream>
 #include <string>
 #include <iomanip>
 #include <limits>
@@ -372,6 +373,56 @@ void studySummary(Task tasks[], int total)
     cout << "Completed Tasks: " << completed << endl;
     cout << "Pending Tasks: " << pending << endl;
 }
+//Commit by 2026228
+// Save all tasks to a text file
+void saveTasks(Task tasks[], int total)
+{
+    ofstream file("tasks.txt");
+    if (!file.is_open())
+    {
+        cout << "Could not save tasks.\n";
+        return;
+    }
+
+    for (int i = 0; i < total; i++)
+    {
+        file << quoted(tasks[i].taskName) << ' '
+             << quoted(tasks[i].subject) << ' '
+             << tasks[i].Credit_Hours << ' '
+             << tasks[i].daysLeft << ' '
+             << tasks[i].taskType << ' '
+             << tasks[i].completed << '\n';
+    }
+    file.close();
+    if (!file)
+        cout << "Error while saving tasks.\n";
+}
+
+// Load saved tasks when the program starts
+void loadTasks(Task tasks[], int &total)
+{
+    ifstream file("tasks.txt");
+    if (!file.is_open())
+        return;  // First run, or no saved file yet
+
+    Task task;
+    while (total < MAX &&
+           (file >> quoted(task.taskName) >> quoted(task.subject)
+                 >> task.Credit_Hours >> task.daysLeft
+                 >> task.taskType >> task.completed))
+    {
+        if (task.Credit_Hours < 1 || task.Credit_Hours > 6 ||
+            task.daysLeft < 0 || task.taskType < 1 || task.taskType > 4)
+        {
+            cout << "Invalid saved task; loading stopped.\n";
+            break;
+        }
+        tasks[total] = task;
+        total++;
+    }
+    file.close();
+}
+
 
 //COMMIT BY 2026228
 // Main function

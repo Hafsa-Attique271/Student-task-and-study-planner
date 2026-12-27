@@ -141,7 +141,97 @@ void viewTasks(Task tasks[], int total)
     }
 }
 
+// RECURSION: keep asking until the number is within the allowed range
+int readNumber(int low, int high)
+{
+    int value;
+    if (cin >> value && value >= low && value <= high)
+        return value;          // base case: valid input
 
+    if (cin.eof())
+        exit(0);               // no more input available
+
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "Invalid input, try again: ";
+    return readNumber(low, high);   // recursive call
+}
+
+// POINTERS: tasks points to the first element, total points to the count in main
+void addTask(Task *tasks, int *total)
+{
+    if (*total >= MAX)
+    {
+        cout << "\nTask limit reached!\n";
+        return;
+    }
+
+    Task *t = tasks + *total;   // pointer to the next empty slot
+
+    cout << "\nEnter task name: ";
+    getline(cin, t->taskName);
+
+    cout << "Enter subject name: ";
+    getline(cin, t->subject);
+
+    cout << "\nSelect task type:\n";
+    cout << "1. Assignment\n";
+    cout << "2. Quiz\n";
+    cout << "3. Midterm\n";
+    cout << "4. Final\n";
+
+    cout << "Enter your choice: ";
+    t->taskType = readNumber(1, 4);
+
+    cout << "Enter credit hours (1-6): ";
+    t->Credit_Hours = readNumber(1, 6);
+
+    cout << "Enter days remaining until deadline: ";
+    t->daysLeft = readNumber(0, numeric_limits<int>::max() - 1);
+
+    t->completed = false;
+    (*total)++;
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    cout << "\nTask added successfully!\n";
+}
+// RECURSION: print one row, then print the remaining rows
+void printRows(ostream &out, const Task *t, const Task *end, int number)
+{
+    if (t == end)              // base case
+        return;
+
+    out << left
+         << setw(5) << number
+         << setw(22) << t->taskName
+         << setw(17) << t->subject
+         << setw(14) << getTaskType(t->taskType)
+         << setw(10) << t->Credit_Hours
+         << setw(10) << t->daysLeft
+         << (t->completed ? "Completed" : "Pending") << endl;
+
+    printRows(out, t + 1, end, number + 1);
+}
+
+// writes the table to the screen (cout) or to a file
+void writeTable(ostream &out, const Task *tasks, int total)
+{
+    out << "================ ALL TASKS ================"<<endl;
+
+    out << left
+         << setw(5) << "No."
+         << setw(22) << "Task Name"
+         << setw(17) << "Subject"
+         << setw(14) << "Task Type"
+         << setw(10) << "Credits"
+         << setw(10) << "Days"
+         << "Status\n";
+
+    out << string(90, '-') << endl;
+
+    printRows(out, tasks, tasks + total, 1);
+}
 //date: 18-dec-2026
 
 // function to filter and display pending tasks in order of priority

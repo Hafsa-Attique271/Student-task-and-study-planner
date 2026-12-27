@@ -196,41 +196,41 @@ void addTask(Task *tasks, int *total)
 
     cout << "\nTask added successfully!\n";
 }
-// RECURSION: print one row, then print the remaining rows
-void printRows(ostream &out, const Task *t, const Task *end, int number)
+// RECURSION: print one row, then print the remaining rows //recursion using its base case is being called over here
+void printRows(ostream &out, const Task *t, const Task *end, int number) //variables and pointers are being called over here
 {
-    if (t == end)              // base case
-        return;
+    if (t == end)              //base case of our recursion
+        return;                //if and when  base case is true
 
-    out << left
-         << setw(5) << number
-         << setw(22) << t->taskName
-         << setw(17) << t->subject
-         << setw(14) << getTaskType(t->taskType)
-         << setw(10) << t->Credit_Hours
-         << setw(10) << t->daysLeft
-         << (t->completed ? "Completed" : "Pending") << endl;
+    out << left                //jumps to the recursive case
+         << setw(5) << number                //allignment of our output on the screen
+         << setw(22) << t->taskName        //allignment of our output on the screen
+         << setw(17) << t->subject            //allignment of our output on the screen
+         << setw(14) << getTaskType(t->taskType)    //allignment of our output on the screen
+         << setw(10) << t->Credit_Hours            //allignment of our output on the screen
+         << setw(10) << t->daysLeft            //allignment of our output on the screen
+         << (t->completed ? "Completed" : "Pending") << endl;         //allignment of our output on the screen
 
-    printRows(out, t + 1, end, number + 1);
+    printRows(out, t + 1, end, number + 1); //printing out on screen
 }
 
 // writes the table to the screen (cout) or to a file
 void writeTable(ostream &out, const Task *tasks, int total)
 {
-    out << "================ ALL TASKS ================"<<endl;
+    out << "================ ALL TASKS ================"<<endl; //output table
 
-    out << left
-         << setw(5) << "No."
-         << setw(22) << "Task Name"
-         << setw(17) << "Subject"
-         << setw(14) << "Task Type"
-         << setw(10) << "Credits"
-         << setw(10) << "Days"
-         << "Status\n";
+    out << left   //working on the allignment of the text
+         << setw(5) << "No." //no of tasks
+         << setw(22) << "Task Name" //name if the task user have entered
+         << setw(17) << "Subject"  //subject of the student
+         << setw(14) << "Task Type"  //type of the task
+         << setw(10) << "Credits"   //no of credit hours
+         << setw(10) << "Days"    //days left to deadline
+         << "Status\n";     //status
 
-    out << string(90, '-') << endl;
+    out << string(90, '-') << endl;  //output
 
-    printRows(out, tasks, tasks + total, 1);
+    printRows(out, tasks, tasks + total, 1);  //row printing
 }
 //date: 18-dec-2026
 
@@ -296,7 +296,7 @@ void viewPriority(Task tasks[], int total)
         }
     }
 
-    cout << "============= PRIORITY TASK LIST =============";
+    cout << "============= PRIORITY TASK LIST ============="<<endl; //it will display the priorty task list 
 
     cout << left
          << setw(7) << "Rank"
@@ -527,7 +527,7 @@ int main()
     do
     {
         cout << "========================================"<<endl;
-        cout << "Student Task And Study Planner"<<endl;
+        cout << "        Student Task And Study Planner"<<endl;
         cout << "========================================"<<endl;
         
         cout << "1. Add a New Task"<<endl;

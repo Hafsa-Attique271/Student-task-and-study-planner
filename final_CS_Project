@@ -153,7 +153,6 @@ void viewTasks(Task tasks[], int total)
          << setw(5) << "No."
          << setw(22) << "Task Name"
          << setw(17) << "Subject"
-         << setw(14) << "Task Type"
          << setw(10) << "Credits"
          << setw(10) << "Days"
          << "Status\n";
@@ -175,14 +174,8 @@ void viewTasks(Task tasks[], int total)
         else
             cout << "Pending";
 
-        cout << endl;
+      cout << endl;
     }
 }
 
 
-// Calculating priority score
-double calculatePriority(Task t)
-{
-    return (t.Credit_Hours * 10.0) +
-           (100.0 / (t.daysLeft + 1));
-}
